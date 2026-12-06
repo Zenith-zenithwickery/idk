@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the Beyond Labels student advocacy team and share feedback.">
+
+    <title>Contact / Feedback | Beyond Labels</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           yaw ko na boiiiiiiiiiii
+        ========================================= */
+
+        /* COLOR PALETTE */
+        :root {
+            --ink: #111111;
+            --muted: #686868;
+            --soft: #F5F5F3;
+            --line: #E6E6E3;
+            --white: #FFFFFF;
+
+            --red: #E85D75;
+            --orange: #F2A65A;
+            --yellow: #E9CB62;
+            --green: #67B88A;
+            --blue: #6CA8D8;
+            --violet: #9A83C9;
+
+            --rainbow: linear-gradient(
+                90deg,
+                var(--red),
+                var(--orange),
+                var(--yellow),
+                var(--green),
+                var(--blue),
+                var(--violet)
+            );
+
+            --font: "DM Sans", Arial, sans-serif;
+            --display: "Manrope", Arial, sans-serif;
+
+            --max: 1320px;
+        }
+
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--white);
+            color: var(--ink);
+            font-family: var(--font);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(var(--max), calc(100% - 48px));
+            margin: auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            z-index: 99;
+            padding: 10px;
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+        ========================================= */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .nav-wrap {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            font: 800 28px/1 var(--display);
+            letter-spacing: -2px;
+        }
+
+        .rainbow-dot {
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-name {
+            font: 800 11px/1 var(--display);
+            letter-spacing: 2px;
+        }
+
+        .primary-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .primary-nav a {
+            color: #777777;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .primary-nav a:hover {
+            color: var(--ink);
+        }
+
+        .primary-nav a[aria-current="page"] {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        /* =========================================
+           TYPOGRAPHY & ACCENTS
+        ========================================= */
+
+        .eyebrow {
+            margin: 0 0 22px;
+            color: #777777;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .eyebrow-line {
+            display: inline-block;
+            width: 27px;
+            height: 3px;
+            margin: 0 10px 3px 0;
+            background: var(--rainbow);
+        }
+
+        .section-lead {
+            max-width: 390px;
+            margin: 0 0 5px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .button {
+            min-height: 48px;
+            padding: 0 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            border: 1px solid var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .button-dark {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .button-dark:hover {
+            background: #444444;
+        }
+
+        .button-outline {
+            background: transparent;
+        }
+
+        .button-outline:hover {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        /* =========================================
+           PAGE HERO
+        ========================================= */
+
+        .page-hero {
+            padding: 95px 0 75px;
+            background: #F7F7F5;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .page-hero .eyebrow {
+            margin-bottom: 20px;
+        }
+
+        .page-hero h1 {
+            max-width: 950px;
+            margin: 0;
+            font: 800 clamp(58px, 7vw, 94px)/0.98 var(--display);
+            letter-spacing: -0.085em;
+        }
+
+        .page-hero h1 em {
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .page-hero .lead {
+            max-width: 700px;
+            margin: 25px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+        ========================================= */
+
+        .content-section {
+            padding: 85px 0;
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+        }
+
+        .contact-intro h2 {
+            display: block;
+            margin: 0 0 20px;
+            font: 800 clamp(42px, 5.3vw, 65px)/1.05 var(--display);
+            letter-spacing: -0.075em;
+        }
+
+        .contact-intro h2 em {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .contact-intro .section-lead {
+            max-width: 450px;
+            line-height: 1.9;
+        }
+
+        /* PRIVACY NOTICE */
+
+        .notice {
+            margin-top: 28px;
+            padding: 15px 18px;
+            background: var(--white);
+            border-left: 3px solid var(--orange);
+            color: #666666;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           FEEDBACK FORM
+        ========================================= */
+
+        .contact-form {
+            padding: 35px;
+            background: #F7F7F5;
+            border: 1px solid var(--line);
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 0 0 7px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            margin: 0 0 20px;
+            padding: 13px 14px;
+            background: var(--white);
+            border: 1px solid #D9D9D5;
+            outline: none;
+            color: var(--ink);
+            font: 13px var(--font);
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: var(--ink);
+        }
+
+        .contact-form textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+            font: 700 11px var(--font);
+        }
+
+        .gallery-note {
+            margin-top: 18px;
+            color: #888888;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           MEET THE TEAM
+        ========================================= */
+
+        .team-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .team-section .section-heading {
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .team-section .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .team-section .section-heading h2 {
+            margin: 12px 0;
+            font: 800 38px/1.1 var(--display);
+            letter-spacing: -0.05em;
+        }
+
+        .team-section .section-heading p {
+            max-width: 600px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* TEAM GRID */
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .team-card {
+            padding: 25px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-image {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 3px solid transparent;
+            border-image: var(--rainbow) 1;
+        }
+
+        .team-card h3 {
+            font-size: 18px;
+            margin: 0 0 6px;
+        }
+
+        .member-role {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0 0 12px;
+        }
+
+        .team-card a {
+            color: var(--ink);
+            font-size: 12px;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .team-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .site-footer {
+            padding: 55px 0 22px;
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 40px;
+            align-items: start;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand .brand-name {
+            color: var(--white);
+        }
+
+        .footer-top > div:first-child > p {
+            margin: 18px 0 0;
+            color: #999999;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px 30px;
+        }
+
+        .footer-links a,
+        .back-top {
+            color: #BBBBBB;
+            font-size: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover,
+        .back-top:hover {
+            color: var(--white);
+        }
+
+        .footer-links a[aria-current="page"] {
+            color: var(--white);
+        }
+
+        .back-top {
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-top: 18px;
+            border-top: 1px solid #333333;
+            color: #777777;
+            font-size: 8px;
+            letter-spacing: 1.2px;
+        }
+
+        .footer-rainbow {
+            width: 80px;
+            height: 3px;
+            background: var(--rainbow);
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .form-layout {
+                gap: 40px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .back-top {
+                grid-column: 1 / -1;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: min(100% - 36px, var(--max));
+            }
+
+            .nav-wrap {
+                height: auto;
+                min-height: 68px;
+                gap: 18px;
+                flex-wrap: wrap;
+                padding: 12px 0;
+            }
+
+            .primary-nav {
+                display: flex;
+                flex: 1 1 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 5px 0 8px;
+            }
+
+            .primary-nav a {
+                padding: 5px 0;
+                font-size: 10px;
+            }
+
+            .page-hero {
+                padding: 65px 0 55px;
+            }
+
+            .page-hero h1 {
+                font-size: clamp(48px, 13vw, 70px);
+            }
+
+            .page-hero .lead {
+                font-size: 14px;
+            }
+
+            .content-section {
+                padding: 60px 0;
+            }
+
+            .form-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-wrap: wrap;
+                font-size: 7px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* LARGE LAPTOPS & DESKTOPS */
+
+        @media (min-width: 1100px) {
+            .nav-wrap {
+                height: 84px;
+            }
+
+            .primary-nav {
+                gap: clamp(28px, 3vw, 48px);
+            }
+
+            .primary-nav a {
+                font-size: 13px;
+            }
+
+            .page-hero {
+                padding: 110px 0 90px;
+            }
+
+            .content-section {
+                padding: 110px 0;
+            }
+
+            .form-layout {
+                gap: 100px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- SKIP LINK -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- =========================================
+         HEADER & NAVIGATION
+    ========================================== -->
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html" aria-label="Beyond Labels home">
+                <span class="brand-mark">
+                    B<span class="rainbow-dot">.</span>
+                </span>
+
+                <span class="brand-name">BEYOND LABELS</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Main navigation">
+                <a href="homepagie.html">Home</a>
+                <a href="Aboutie.html">About the Advocacy</a>
+                <a href="solutions.html">Call to Action / Solutions</a>
+                <a href="Imagegallery.html">Gallery</a>
+                <a href="Contactie.html" aria-current="page">Contact / Feedback</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main id="main">
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero">
+            <div class="container">
+
+                <p class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    05 / CONTACT & FEEDBACK
+                </p>
+
+                <h1>
+                    LET'S KEEP<br>
+                    <em>THE CONVERSATION OPEN.</em>
+                </h1>
+
+                <p class="lead">
+                    Questions, suggestions, and constructive feedback
+                    can help improve this advocacy. Share your thoughts
+                    respectfully and protect your privacy.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- CONTACT & FEEDBACK FORM -->
+
+        <section class="content-section">
+            <div class="container form-layout">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="contact-intro">
+
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        GET IN TOUCH
+                    </p>
+
+                    <h2>
+                        YOUR VOICE<br>
+                        <em>CAN HELP.</em>
+                    </h2>
+
+                    <p class="section-lead">
+                        For school-related concerns, speak with your
+                        teacher, adviser, or designated school personnel.
+                        This student advocacy page is for information
+                        and feedback, not emergency or confidential counseling.
+                    </p>
+
+                    <div class="notice">
+                        Please do not include sensitive personal information
+                        or disclose another person's identity in a feedback
+                        message. Participation is voluntary.
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: FEEDBACK FORM -->
+
+                <form
+                    class="contact-form"
+                    action="mailto:iryzherhoe000@gmail.com"
+                    method="post"
+                    enctype="text/plain"
+                >
+
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        FEEDBACK FORM
+                    </p>
+
+                    <label for="visitor-name">
+                        NAME (OPTIONAL)
+                    </label>
+
+                    <input
+                        id="visitor-name"
+                        name="Name"
+                        type="text"
+                        placeholder="Your name"
+                    >
+
+                    <label for="visitor-email">
+                        EMAIL (OPTIONAL)
+                    </label>
+
+                    <input
+                        id="visitor-email"
+                        name="Email"
+                        type="email"
+                        placeholder="you@example.com"
+                    >
+
+                    <label for="feedback-type">
+                        TYPE OF MESSAGE
+                    </label>
+
+                    <select id="feedback-type" name="Message type">
+                        <option>General feedback</option>
+                        <option>Question about SOGIE</option>
+                        <option>Suggestion for the advocacy</option>
+                        <option>Website issue</option>
+                    </select>
+
+                    <label for="feedback-message">
+                        YOUR MESSAGE
+                    </label>
+
+                    <textarea
+                        id="feedback-message"
+                        name="Message"
+                        required
+                        placeholder="Share your feedback or suggestion..."
+                    ></textarea>
+
+                    <button class="button button-dark" type="submit">
+                        Prepare feedback email ↗
+                    </button>
+
+                    
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- =========================================
+             MEET THE TEAM SECTION
+        ========================================== -->
+
+        <section class="team-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">
+                        THE PEOPLE BEHIND THE ADVOCACY
+                    </span>
+
+                    <h2>Meet the Team!</h2>
+
+                    <p>
+                         We are students working together to spread awareness, encourage understanding, and promote respect for everyone.
+                </div>
+
+                <div class="team-grid">
+
+                    <!-- MEMBER 1 -->
+                    <div class="team-card">
+                        <div class="member-image">01</div>
+                        <h3>Jan Daniel V. Romasanta</h3>
+                        <p class="member-role">Project Leader</p>
+                        <a href="mailto:member@email.com">jandaniel.romasanta10@gmail.com</a>
+                    </div>
+
+                    <!-- MEMBER 2 -->
+                    <div class="team-card">
+                        <div class="member-image">02</div>
+                        <h3>Jhe Ann Grace Otto</h3>
+                        <p class="member-role">Content Writer &amp; Editor</p>
+                        <a href="mailto:member@email.com">jheanngrace@gmail.com</a>
+                    </div>
+
+                    <!-- MEMBER 3 -->
+                    <div class="team-card">
+                        <div class="member-image">03</div>
+                        <h3>Iryzhe Rhoez P. Ego</h3>
+                        <p class="member-role">Web Developer & Designer</p>
+                        <a href="mailto:member@email.com">member@email.com</a>
+                    </div>
+
+                    <!-- MEMBER 4 -->
+                    <div class="team-card">
+                        <div class="member-image">04</div>
+                        <h3>Ric Lorence Y. Mendoza</h3>
+                        <p class="member-role">Researcher</p>
+                        <a href="mailto:member@email.com">riclorencem@gmail.com</a>
+                    </div>
+
+                    <!-- MEMBER 5 -->
+                    <div class="team-card">
+                        <div class="member-image">05</div>
+                        <h3>Julian M. Seraon</h3>
+                        <p class="member-role">Documentation</p>
+                        <a href="mailto:member@email.com">juliansicena@gmail.com</a>
+                    </div>
+
+                    <!-- MEMBER 6 -->
+                    <div class="team-card">
+                        <div class="member-image">06</div>
+                        <h3>Mhel John Pescaciosa</h3>
+                        <p class="member-role">Researcher</p>
+                        <a href="mailto:member@email.com">mheljohnpescaciosa@gmail.com</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+
+                <!-- FOOTER BRAND -->
+
+                <div class="footer-brand">
+
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark">
+                            B<span class="rainbow-dot">.</span>
+                        </span>
+
+                        <span class="brand-name">BEYOND LABELS</span>
+                    </a>
+
+                    <p>
+                        A student-led advocacy for SOGIE awareness,
+                        equality, and respect in school communities.
+                    </p>
+
+                </div>
+
+                <!-- FOOTER LINKS -->
+
+                <div class="footer-links">
+                    <a href="about.html">About the Advocacy</a>
+                    <a href="solutions.html">Call to Action / Solutions</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html" aria-current="page">Contact / Feedback</a>
+                </div>
+
+                <a class="back-top" href="#top">
+                    BACK TO TOP ↑
+                </a>
+
+            </div>
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 BEYOND LABELS · STUDENT ADVOCACY PROJECT
+                </span>
+
+                <span class="footer-rainbow"></span>
+
+                <span>
+                    UNDERSTANDING IS WHERE RESPECT BEGINS.
+                </span>
+
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
